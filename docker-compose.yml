@@ -1,0 +1,51 @@
+services:
+  db:
+    image: postgres:17-alpine
+    container_name: postgres_backend
+    ports:
+      - "5432:5432"
+    environment:
+      POSTGRES_DB: socket_database
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+  backend:
+    build: ./progetto-docker
+    container_name: spring_backend
+    ports:
+      - "8080:8080"
+    environment:
+      - SPRING_DATASOURCE_URL=jdbc:postgresql://db:5432/socket_database
+    depends_on:
+      - db
+
+  frontend:
+    build: ./il-mio-react-da-dockerizzare
+    container_name: frontend_react
+    ports:
+      - "5173:5173"
+    volumes:
+      - ./il-mio-react-da-dockerizzare:/app  # Aggiornato con il percorso relativo dalla root
+      - /app/node_modules
+    environment:
+      - WATCHPACK_POLLING=true
+    depends_on:
+      - backend
+
+  jenkins:
+    image: jenkins/jenkins:lts-jdk21
+    container_name: jenkins_ci
+    user: root
+    ports:
+      - "8081:8080"
+      - "50000:50000"
+    volumes:
+      - jenkins_home:/var/jenkins_home
+      - /var/run/docker.sock:/var/run/docker.sock
+      - /usr/bin/docker:/usr/bin/docker
+
+volumes:
+  postgres_data:
+  jenkins_home:
