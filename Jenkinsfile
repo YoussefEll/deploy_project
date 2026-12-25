@@ -16,7 +16,7 @@ pipeline {
         }
         stage('Build & Deploy Containers') {
             steps {
-                sh 'docker-compose up -d --build backend frontend'
+            sh 'docker-compose -p deploy_project up -d --build --no-deps backend frontend'            
             }
         }
     }
