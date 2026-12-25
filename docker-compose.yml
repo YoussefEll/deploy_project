@@ -26,9 +26,6 @@ services:
     container_name: frontend_react
     ports:
       - "5173:5173"
-    volumes:
-      - ./il-mio-react-da-dockerizzare:/app  # Aggiornato con il percorso relativo dalla root
-      - /app/node_modules
     environment:
       - WATCHPACK_POLLING=true
     depends_on:
@@ -46,7 +43,7 @@ services:
     volumes:
       - jenkins_home:/var/jenkins_home
       - /var/run/docker.sock:/var/run/docker.sock
-      
+
 volumes:
   postgres_data:
   jenkins_home:
