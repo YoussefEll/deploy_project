@@ -14,16 +14,9 @@ pipeline {
                 }
             }
         }
-        stage('Frontend Build Check') {
+        stage('Build & Deploy Containers') {
             steps {
-                dir('il-mio-react-da-dockerizzare') {
-                    sh 'docker run --rm -v "$(pwd):/app" -w /app node:20-alpine sh -c "npm install && npm run build"'
-                }
-            }
-        }
-        stage('Docker Compose Deploy') {
-            steps {
-                sh 'docker compose up -d --build backend frontend'
+                sh 'docker-compose up -d --build backend frontend'
             }
         }
     }
