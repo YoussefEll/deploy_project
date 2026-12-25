@@ -1,7 +1,6 @@
 services:
   db:
     image: postgres:17-alpine
-    container_name: postgres_backend
     ports:
       - "5432:5432"
     environment:
@@ -13,7 +12,6 @@ services:
 
   backend:
     build: ./progetto-docker
-    container_name: spring_backend
     ports:
       - "8080:8080"
     environment:
@@ -23,7 +21,6 @@ services:
 
   frontend:
     build: ./il-mio-react-da-dockerizzare
-    container_name: frontend_react
     ports:
       - "5173:5173"
     environment:
