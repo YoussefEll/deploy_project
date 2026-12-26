@@ -1,14 +1,17 @@
-package progetto.docker.repository;
+package progetto.docker.progetto_docker.repository;
 
 import java.time.LocalDateTime;
 import java.util.List;
 
+import org.springframework.context.annotation.Configuration;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
+import org.springframework.stereotype.Repository;
 
-import progetto.docker.models.Booking;
+import progetto.docker.progetto_docker.models.Booking;
 
+@Repository
 public interface BookingRepository extends JpaRepository<Booking, Long>{
 	@Query("SELECT COUNT(b) > 0 FROM Booking b " +
 	           "WHERE b.room.id = :roomId " +

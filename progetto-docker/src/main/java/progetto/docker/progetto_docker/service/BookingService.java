@@ -1,15 +1,15 @@
-package progetto.docker.service;
+package progetto.docker.progetto_docker.service;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.server.ResponseStatusException;
 
-import progetto.docker.dto.BookingRequest;
-import progetto.docker.models.Booking;
-import progetto.docker.models.Room;
-import progetto.docker.repository.BookingRepository;
-import progetto.docker.repository.RoomRepository;
+import progetto.docker.progetto_docker.dto.BookingRequest;
+import progetto.docker.progetto_docker.models.Booking;
+import progetto.docker.progetto_docker.models.Room;
+import progetto.docker.progetto_docker.repository.BookingRepository;
+import progetto.docker.progetto_docker.repository.RoomRepository;
 
 import java.util.List;
 

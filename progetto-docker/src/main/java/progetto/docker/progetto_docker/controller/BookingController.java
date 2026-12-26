@@ -1,13 +1,13 @@
-package progetto.docker.controller;
+package progetto.docker.progetto_docker.controller;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 
-import progetto.docker.dto.BookingRequest;
-import progetto.docker.models.Booking;
-import progetto.docker.models.Room;
-import progetto.docker.repository.RoomRepository;
-import progetto.docker.service.BookingService;
+import progetto.docker.progetto_docker.dto.BookingRequest;
+import progetto.docker.progetto_docker.models.Booking;
+import progetto.docker.progetto_docker.models.Room;
+import progetto.docker.progetto_docker.repository.RoomRepository;
+import progetto.docker.progetto_docker.service.BookingService;
 
 import java.util.List;
 

@@ -1,4 +1,4 @@
-package progetto.docker.dto;
+package progetto.docker.progetto_docker.dto;
 
 import java.time.LocalDateTime;
 

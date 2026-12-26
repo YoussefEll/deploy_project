@@ -1,4 +1,4 @@
-package progetto.docker.models;
+package progetto.docker.progetto_docker.models;
 
 import jakarta.persistence.*;
 

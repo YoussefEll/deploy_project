@@ -1,4 +1,4 @@
-package progetto.docker.models; // Assicurati che corrisponda al tuo pacchetto
+package progetto.docker.progetto_docker.models; // Assicurati che corrisponda al tuo pacchetto
 
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
