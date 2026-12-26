@@ -34,6 +34,7 @@ services:
       dockerfile: Dockerfile.jenkins
     container_name: jenkins_ci
     user: root
+    restart: unless-stopped
     ports:
       - "8081:8080"
       - "50000:50000"
